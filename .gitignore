@@ -9,6 +9,12 @@ archive2_imagegen_character_only_final 2/
 **/.DS_Store
 .rikukore-server.pid
 node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
 
 # Vercel
 .vercel
