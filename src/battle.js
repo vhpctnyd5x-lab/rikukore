@@ -351,7 +351,7 @@ function renderPreBattle(){
   for(let i=0;i<SQUAD_COUNT;i++){ const b=document.createElement("button");
     b.className="num-tab"+(state.activeSquad===i?" active":""); b.textContent=i+1;
     b.onclick=()=>{ state.activeSquad=i; save(); renderPreBattle(); }; tabs.appendChild(b); }
-  tabs.insertAdjacentHTML("beforeend",`<span class="pb-power">${squadName(state.activeSquad)}　総戦闘力 <b>${squadPower()}</b></span>`);
+  tabs.insertAdjacentHTML("beforeend",`<span class="pb-power">${escapeHtml(squadName(state.activeSquad))}　総戦闘力 <b>${squadPower()}</b></span>`);
   renderSortieSquad();
 }
 function renderSortieSquad(){

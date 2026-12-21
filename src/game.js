@@ -963,7 +963,7 @@ function renderBaseStats(){
   const e=document.getElementById("pc-stats"); if(!e) return;
   const fill=activeSquad().filter(Boolean).length;
   e.innerHTML=
-    `<li><span>${squadName(state.activeSquad)}</span><b>${fill}/${SQUAD_SIZE}</b></li>`+
+    `<li><span>${escapeHtml(squadName(state.activeSquad))}</span><b>${fill}/${SQUAD_SIZE}</b></li>`+
     `<li><span>総戦闘力</span><b>${squadPower()}</b></li>`+
     `<li><span>図鑑</span><b>${state.dex.length}/${DB.characters.length}</b></li>`;
 }
@@ -987,6 +987,7 @@ function cardInner(u){ const c=charOf(u),chibi=`../assets/chibi/${c.id}.png${ASS
 }
 /* ===== 編成画面（艦これ式：2列×3段の枠・詳細と変更・隊員の一覧） ===== */
 function squadName(i){ return (state.squadNames&&state.squadNames[i])||`第${i+1}小隊`; }
+function escapeHtml(value){ return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
 const CLASS_SHORT={"MBT":"主力","重戦車":"重戦","中戦車":"中戦","軽戦車":"軽戦","歩兵戦車":"歩戦","機動戦闘車":"機動","装甲戦闘車":"装戦","自走砲":"自走","偵察":"偵察"};
 function renderSquad(){
   const tabs=document.getElementById("squad-tabs");
@@ -1047,7 +1048,7 @@ function openShipList(slot){
         <td class="nm">${c.name}<small>${"★".repeat(c.rarity)}</small></td><td>${u.level}</td>
         <td><span class="mini-hp${u.hp/u.maxhp<0.5?" warn":""}"><i style="width:${u.hp/u.maxhp*100}%"></i></span>${u.hp}/${u.maxhp}</td>
         <td>${effStat(u,"fire")}</td><td>${effStat(u,"armor")}</td><td>${effStat(u,"mobility")}</td><td>${effStat(u,"range")}</td>
-        <td>${rep?"🔧整備中":where>=0?`<span class="in-sq">${squadName(where)}</span>`:""}</td></tr>`; }).join("")+`</tbody></table>`;
+        <td>${rep?"🔧整備中":where>=0?`<span class="in-sq">${escapeHtml(squadName(where))}</span>`:""}</td></tr>`; }).join("")+`</tbody></table>`;
   document.getElementById("ship-list").classList.remove("hidden");
 }
 function closeShipList(){ document.getElementById("ship-list").classList.add("hidden"); }
